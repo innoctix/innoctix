@@ -1,172 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
+@tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  
   color-scheme: light dark;
-  
-  font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html{
-  --primary: 86, 129, 237;
-  --secondary: 154, 96, 252;
-  --bgColor: 255, 255, 255;
-  --textColor: 27, 31, 59;
-  --headerColor: 27, 31, 59;
-  --subHeaderColor: 27, 31, 59;
+/* Light Theme - Clean, vibrant, premium enterprise feel */
+html, html[data-theme='light'] {
+  --primary: 79, 70, 229;          /* Indigo 600 #4f46e5 */
+  --secondary: 147, 51, 234;       /* Purple 600 #9333ea */
+  --accent: 14, 165, 233;          /* Sky 500 #0ea5e9 */
+  --bgColor: 248, 250, 252;        /* Slate 50 #f8fafc */
+  --cardBg: 255, 255, 255;         /* Pure White #ffffff */
+  --inputBg: 248, 250, 252;        /* Soft Slate 50 #f8fafc */
+  --textColor: 15, 23, 42;          /* Slate 900 #0f172a */
+  --mutedText: 100, 116, 139;      /* Slate 500 #64748b */
+  --headerColor: 15, 23, 42;       /* Slate 900 #0f172a */
+  --subHeaderColor: 51, 65, 85;    /* Slate 700 #334155 */
+  --borderColor: 226, 232, 240;    /* Slate 200 #e2e8f0 */
+  --cardShadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+  --cardHoverShadow: 0 20px 40px -12px rgba(79, 70, 229, 0.15);
 }
 
-html[data-theme='light']{
-  --bgColor: 255, 255, 255;
-  --textColor: 27, 31, 59;
-  --headerColor: 27, 31, 59;
-  --subHeaderColor: 27, 31, 59;
-  }
-
+/* Dark Theme - High-end, deep luxury, captivating glows, zero harsh glare */
 html[data-theme='dark'] {
-  --bgColor: 20, 25, 35;
-  --textColor: 238, 238, 238;
-  --headerColor: 255, 215, 145;
-  --subHeaderColor: 154, 96, 252;
+  --primary: 99, 102, 241;         /* Electric Indigo 500 #6366f1 */
+  --secondary: 168, 85, 247;       /* Vivid Purple 500 #a855f7 */
+  --accent: 56, 189, 248;          /* Bright Sky 400 #38bdf8 */
+  --bgColor: 10, 14, 26;           /* Deep Obsidian Slate #0a0e1a */
+  --cardBg: 18, 24, 43;            /* Rich Elevated Glass Navy #12182b */
+  --inputBg: 13, 17, 30;           /* Inset Deep Input #0d111e */
+  --textColor: 226, 232, 240;      /* Slate 200 #e2e8f0 */
+  --mutedText: 148, 163, 184;      /* Slate 400 #94a3b8 */
+  --headerColor: 255, 255, 255;    /* Pure Crisp White #ffffff */
+  --subHeaderColor: 203, 213, 225; /* Slate 300 #cbd5e1 */
+  --borderColor: 30, 41, 69;       /* Subtle Navy Border #1e2945 */
+  --cardShadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --cardHoverShadow: 0 20px 40px -10px rgba(99, 102, 241, 0.25);
 }
 
-#root{
+#root {
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   background-color: rgb(var(--bgColor));
   color: rgb(var(--textColor));
-  overflow: hidden auto;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.main-body{
+.main-body {
   width: 100%;
-  height: calc(100% - 100px);
-  margin-top: 100px;
-  padding-left: 10px;
-  overflow: hidden auto;
+  padding-top: 80px;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
-.section-container{
+.section-container {
   width: 100%;
 }
 
-.view-container{
+.view-container {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1300px;
   margin: 0 auto;
 }
 
-.main-body::-webkit-scrollbar {
-  width: 10px;
+/* Glassmorphic Utilities */
+.glass-panel {
+  background: rgb(var(--cardBg));
+  border: 1px solid rgb(var(--borderColor));
+  box-shadow: var(--cardShadow);
 }
 
-.main-body::-webkit-scrollbar-thumb {
-  background-color: rgb(var(--secondary));
-  border-radius: 10px;
+.glass-card {
+  background: rgb(var(--cardBg));
+  border: 1px solid rgb(var(--borderColor));
+  box-shadow: var(--cardShadow);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.k2d-thin {
-  font-family: "K2D", sans-serif;
-  font-weight: 100;
-  font-style: normal;
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cardHoverShadow);
+  border-color: rgba(var(--primary), 0.5);
 }
 
-.k2d-extralight {
-  font-family: "K2D", sans-serif;
-  font-weight: 200;
-  font-style: normal;
+/* Input Fields */
+.theme-input {
+  background-color: rgb(var(--inputBg));
+  border: 1px solid rgb(var(--borderColor));
+  color: rgb(var(--textColor));
+  transition: all 0.2s ease;
 }
 
-.k2d-light {
-  font-family: "K2D", sans-serif;
-  font-weight: 300;
-  font-style: normal;
+.theme-input:focus {
+  outline: none;
+  border-color: rgb(var(--primary));
+  box-shadow: 0 0 0 3px rgba(var(--primary), 0.18);
 }
 
-.k2d-regular {
-  font-family: "K2D", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.k2d-medium {
-  font-family: "K2D", sans-serif;
-  font-weight: 500;
-  font-style: normal;
+::-webkit-scrollbar-track {
+  background: rgb(var(--bgColor));
 }
 
-.k2d-semibold {
-  font-family: "K2D", sans-serif;
-  font-weight: 600;
-  font-style: normal;
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--borderColor));
+  border-radius: 9999px;
 }
 
-.k2d-bold {
-  font-family: "K2D", sans-serif;
-  font-weight: 700;
-  font-style: normal;
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--primary) / 0.6);
 }
-
-.k2d-extrabold {
-  font-family: "K2D", sans-serif;
-  font-weight: 800;
-  font-style: normal;
-}
-
-.k2d-thin-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 100;
-  font-style: italic;
-}
-
-.k2d-extralight-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 200;
-  font-style: italic;
-}
-
-.k2d-light-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 300;
-  font-style: italic;
-}
-
-.k2d-regular-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.k2d-medium-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 500;
-  font-style: italic;
-}
-
-.k2d-semibold-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 600;
-  font-style: italic;
-}
-
-.k2d-bold-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 700;
-  font-style: italic;
-}
-
-.k2d-extrabold-italic {
-  font-family: "K2D", sans-serif;
-  font-weight: 800;
-  font-style: italic;
-}
-
-@tailwind utilities;
